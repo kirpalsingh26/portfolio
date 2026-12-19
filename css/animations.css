@@ -1,0 +1,339 @@
+/* ============================================================
+   animations.css — Keyframes & Reveal Animations
+   ============================================================ */
+
+/* ==================== KEYFRAMES ==================== */
+
+@keyframes load-progress {
+  0% { width: 0%; }
+  40% { width: 65%; }
+  80% { width: 90%; }
+  100% { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -50px) scale(1.1); }
+  66% { transform: translate(-30px, 25px) scale(0.92); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(12px); opacity: 0.35; }
+}
+
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes text-shine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes loader-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.2); }
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(60px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(37, 99, 235, 0.25); }
+  50% { border-color: rgba(56, 189, 248, 0.55); }
+}
+
+/* ==================== LOADER ==================== */
+.loader__logo {
+  animation: loader-pulse 1.4s ease-in-out infinite;
+}
+
+/* ==================== SCROLL REVEAL ==================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 0.85s var(--ease),
+    transform 0.85s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal--delay { transition-delay: 0.12s; }
+.reveal--delay-2 { transition-delay: 0.24s; }
+
+.reveal--left { transform: translateX(-48px); }
+.reveal--left.revealed { transform: translateX(0); }
+
+.reveal--right { transform: translateX(48px); }
+.reveal--right.revealed { transform: translateX(0); }
+
+.reveal--scale { transform: scale(0.9); }
+.reveal--scale.revealed { transform: scale(1); }
+
+/* Staggered grid children */
+.about__stats .stat-card,
+.skills__grid .skill-card,
+.services__grid .service-card,
+.projects__grid .project-card,
+.certs__grid .cert-card,
+.achievements__grid .achievement-card {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease),
+    background var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.about__stats .stat-card.revealed,
+.skills__grid .skill-card.revealed,
+.services__grid .service-card.revealed,
+.projects__grid .project-card.revealed,
+.certs__grid .cert-card.revealed,
+.achievements__grid .achievement-card.revealed,
+.stat-card.revealed,
+.skill-card.revealed,
+.service-card.revealed,
+.project-card.revealed,
+.cert-card.revealed,
+.achievement-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays via nth-child */
+.about__stats .stat-card:nth-child(1),
+.skills__grid .skill-card:nth-child(1),
+.services__grid .service-card:nth-child(1),
+.projects__grid .project-card:nth-child(1),
+.certs__grid .cert-card:nth-child(1),
+.achievements__grid .achievement-card:nth-child(1) { transition-delay: 0.05s; }
+
+.about__stats .stat-card:nth-child(2),
+.skills__grid .skill-card:nth-child(2),
+.services__grid .service-card:nth-child(2),
+.projects__grid .project-card:nth-child(2),
+.certs__grid .cert-card:nth-child(2),
+.achievements__grid .achievement-card:nth-child(2) { transition-delay: 0.12s; }
+
+.about__stats .stat-card:nth-child(3),
+.skills__grid .skill-card:nth-child(3),
+.services__grid .service-card:nth-child(3),
+.projects__grid .project-card:nth-child(3),
+.certs__grid .cert-card:nth-child(3),
+.achievements__grid .achievement-card:nth-child(3) { transition-delay: 0.19s; }
+
+.about__stats .stat-card:nth-child(4),
+.skills__grid .skill-card:nth-child(4),
+.services__grid .service-card:nth-child(4),
+.projects__grid .project-card:nth-child(4),
+.certs__grid .cert-card:nth-child(4),
+.achievements__grid .achievement-card:nth-child(4) { transition-delay: 0.26s; }
+
+.services__grid .service-card:nth-child(5),
+.projects__grid .project-card:nth-child(5) { transition-delay: 0.33s; }
+
+.services__grid .service-card:nth-child(6),
+.projects__grid .project-card:nth-child(6) { transition-delay: 0.4s; }
+
+/* ==================== HOVER MICRO-INTERACTIONS ==================== */
+.skill-card,
+.service-card,
+.project-card,
+.cert-card,
+.achievement-card,
+.stat-card,
+.timeline__card {
+  will-change: transform;
+}
+
+[data-tilt] {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* ==================== NAVBAR ==================== */
+.header {
+  animation: fade-in-up 0.7s var(--ease) both;
+}
+
+/* ==================== HERO ENTRANCE ==================== */
+.hero__content.reveal.revealed .hero__greeting {
+  animation: fade-in-up 0.7s var(--ease) 0.05s both;
+}
+
+.hero__content.reveal.revealed .hero__name {
+  animation: fade-in-up 0.75s var(--ease) 0.15s both;
+}
+
+.hero__content.reveal.revealed .hero__role {
+  animation: fade-in-up 0.7s var(--ease) 0.28s both;
+}
+
+.hero__content.reveal.revealed .hero__intro {
+  animation: fade-in-up 0.7s var(--ease) 0.4s both;
+}
+
+.hero__content.reveal.revealed .hero__buttons {
+  animation: fade-in-up 0.7s var(--ease) 0.52s both;
+}
+
+.hero__content.reveal.revealed .hero__social {
+  animation: fade-in-up 0.7s var(--ease) 0.64s both;
+}
+
+.hero__visual.reveal.revealed .hero__image-wrap {
+  animation: scale-in 0.9s var(--ease) 0.2s both;
+}
+
+.hero__visual.reveal.revealed .hero__badge--code {
+  animation: fade-in-left 0.7s var(--ease) 0.55s both, float-gentle 5s ease-in-out 1.3s infinite;
+}
+
+.hero__visual.reveal.revealed .hero__badge--avail {
+  animation: fade-in-right 0.7s var(--ease) 0.7s both, float-gentle 5s ease-in-out 1.5s infinite;
+}
+
+/* ==================== TIMELINE ==================== */
+.timeline__item.reveal {
+  transform: translateX(-24px);
+}
+
+.timeline__item.reveal.revealed {
+  transform: translateX(0);
+}
+
+.timeline__item.reveal.revealed .timeline__marker {
+  animation: scale-in 0.5s var(--ease) 0.2s both;
+}
+
+/* ==================== FILTER ==================== */
+.project-card {
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.45s var(--ease),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.project-card.filtering-out {
+  opacity: 0 !important;
+  transform: scale(0.88) translateY(12px) !important;
+  pointer-events: none;
+}
+
+/* ==================== SERVICE CARD ICON ==================== */
+.service-card__icon {
+  transition: transform 0.4s var(--ease), background 0.35s, color 0.35s, box-shadow 0.35s;
+}
+
+.service-card:hover .service-card__icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* ==================== SKILL BAR SHIMMER ==================== */
+.skill-bar__fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-bar__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s ease-in-out infinite;
+  opacity: 0;
+}
+
+.skill-card.revealed .skill-bar__fill::after {
+  opacity: 1;
+}
+
+/* ==================== SECTION TAG ==================== */
+.section__tag {
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+
+.section__header.revealed .section__tag {
+  animation: scale-in 0.5s var(--ease) both;
+}
+
+/* ==================== UTILITIES ==================== */
+.animate-float {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Magnetic button helper class applied via JS */
+.magnetic {
+  transition: transform 0.25s var(--ease);
+}
